@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LlaverosCo — Llaveros Únicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:    #111827;
+      --accent:     #16a34a;
+      --accent-lt:  #dcfce7;
+      --accent-dk:  #14532d;
+      --bg:         #ffffff;
+      --bg2:        #f9fafb;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --radius:     12px;
+      --radius-lg:  20px;
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+      --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:  0 12px 40px rgba(0,0,0,.12);
+      --transition: 200ms ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--primary);
+      background: var(--bg);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Rubik', sans-serif;
+      line-height: 1.2;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ──────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dk); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--bg2); border-color: var(--primary); }
+
+    .cart-btn {
+      position: relative;
+      background: var(--bg2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: .9rem;
+      transition: all var(--transition);
+    }
+    .cart-btn:hover { background: var(--accent-lt); border-color: var(--accent); }
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 60%, #bbf7d0 100%);
+      padding: 80px 24px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2316a34a' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat strong {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stat span { font-size: .85rem; color: var(--muted); }
+
+    /* Hero image grid */
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: #fff;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: transform var(--transition);
+    }
+    .hero-card:hover { transform: translateY(-4px); }
+    .hero-card:nth-child(2) { margin-top: 24px; }
+    .hero-card:nth-child(3) { margin-top: -12px; }
+
+    .key-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .hero-card p { font-size: .85rem; font-weight: 600; color: var(--primary); text-align: center; }
+    .hero-card .price { font-size: .9rem; font-weight: 700; color: var(--accent); }
+
+    /* ── CATEGORIES ──────────────────────────── */
+    .categories {
+      padding: 48px 24px;
+      background: var(--bg);
+    }
+    .categories-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .section-header h2 { font-size: 1.8rem; font-weight: 700; }
+    .section-header a { font-size: .9rem; font-weight: 600; color: var(--accent); }
+    .section-header a:hover { text-decoration: underline; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 2px solid transparent;
+    }
+    .cat-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .cat-icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .cat-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .cat-card p { font-size: .82rem; color: var(--muted); }
+
+    /* ── PRODUCTS ────────────────────────────── */
+    .products {
+      padding: 64px 24px;
+      background: var(--bg2);
+    }
+    .products-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Nunito Sans', sans-serif;
+      color: var(--muted);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      position: relative;
+    }
+    .product-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .product-img {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .badge-sale {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #dc2626;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+    .wishlist-btn:hover { transform: scale(1.1); box-shadow: var(--shadow-md); }
+
+    .product-info { padding: 20px; }
+    .product-category {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+    .product-name {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .product-desc { font-size: .85rem; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price { font-family: 'Rubik', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    .product-price .old { font-size: .85rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+
+    .add-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Nunito Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .add-btn:hover { background: var(--accent-dk); transform: translateY(-1px); }
+
+    /* Stars */
+    .stars { display: flex; gap: 2px; margin-bottom: 12px; }
+    .star { color: #fbbf24; font-size: .9rem; }
+    .stars span { font-size: .8rem; color: var(--muted); margin-left: 4px; }
+
+    /* ── BANNER ──────────────────────────────── */
+    .promo-banner {
+      background: var(--primary);
+      color: #fff;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .promo-banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+    .promo-banner h2 em { font-style: normal; color: #4ade80; }
+    .promo-banner p { font-size: 1rem; color: #9ca3af; margin-bottom: 28px; }
+    .promo-code {
+      display: inline-block;
+      background: rgba(255,255,255,.1);
+      border: 1.5px dashed rgba(255,255,255,.3);
+      border-radius: var(--radius);
+      padding: 10px 24px;
+      font-family: 'Rubik', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #4ade80;
+      letter-spacing: .1em;
+      margin-bottom: 28px;
+      cursor: pointer;
+    }
+
+    /* ── FEATURES ────────────────────────────── */
+    .features {
+      padding: 80px 24px;
+      background: var(--bg);
+    }
+    .features-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .features-inner > h2 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+    .features-inner > p { font-size: 1.05rem; color: var(--muted); max-width: 500px; margin: 0 auto 56px; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .feature-item { text-align: center; }
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--accent-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+    }
+    .feature-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-item p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ────────────────────────── */
+    .testimonials {
+      padding: 80px 24px;
+      background: var(--bg2);
+    }
+    .testimonials-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .testimonials-inner h2 { font-size: 2rem; font-weight: 700; margin-bottom: 40px; text-align: center; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .testi-card p { font-size: .95rem; color: var(--primary); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'Rubik', sans-serif;
+    }
+    .testi-author div strong { font-size: .9rem; font-weight: 700; display: block; }
+    .testi-author div span { font-size: .8rem; color: var(--muted); }
+
+    /* ── NEWSLETTER ──────────────────────────── */
+    .newsletter {
+      background: linear-gradient(135deg, #14532d, #16a34a);
+      padding: 72px 24px;
+      text-align: center;
+      color: #fff;
+    }
+    .newsletter h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+    .newsletter p { font-size: 1rem; color: rgba(255,255,255,.75); margin-bottom: 32px; }
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: none;
+      font-size: .95rem;
+      font-family: 'Nunito Sans', sans-serif;
+      outline: none;
+    }
+    .newsletter-form input:focus { box-shadow: 0 0 0 3px rgba(255,255,255,.3); }
+
+    /* ── FOOTER ──────────────────────────────── */
+    .footer {
+      background: var(--primary);
+      color: #fff;
+      padding: 64px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: .9rem; color: #9ca3af; margin-top: 12px; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 { font-size: .9rem; font-weight: 700; color: #e5e7eb; margin-bottom: 16px; text-transform: uppercase; letter-spacing: .06em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: .88rem; color: #9ca3af; transition: color var(--transition); }
+    .footer-col ul a:hover { color: #4ade80; }
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .85rem;
+      color: #6b7280;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { max-width: 400px; margin: 0 auto; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 24px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .hero-stats { gap: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────── -->
+<nav class="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#" class="logo" aria-label="LlaverosCo inicio">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" stroke="#16a34a" stroke-width="2.5"/>
+        <circle cx="10" cy="10" r="3" fill="#16a34a"/>
+        <rect x="16" y="14" width="10" height="3" rx="1.5" fill="#111827"/>
+        <rect x="21" y="11" width="3" height="9" rx="1.5" fill="#111827"/>
+      </svg>
+      Llaveros<span>Co</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#categorias">Categorías</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="cart-btn" aria-label="Carrito de compras, 2 artículos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Carrito
+        <span class="cart-badge" aria-label="2 artículos">2</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────── -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Colección 2025
+      </div>
+      <h1 id="hero-heading">Llaveros que<br /><em>cuentan tu historia</em></h1>
+      <p>Diseños únicos hechos a mano para personalizar tu día a día. Encuentra el llavero perfecto para ti o como regalo especial.</p>
+      <div class="hero-ctas">
+        <a href="#productos" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          Ver Productos
+        </a>
+        <a href="#nosotros" class="btn btn-ghost">Saber más</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>+500</strong><span>Diseños únicos</span></div>
+        <div class="stat"><strong>98%</strong><span>Clientes felices</span></div>
+        <div class="stat"><strong>3-5</strong><span>Días de envío</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card">
+        <div class="key-icon" style="background:#dcfce7;">🐶</div>
+        <p>Perrito Feliz</p>
+        <span class="price">$12.990</span>
+      </div>
+      <div class="hero-card">
+        <div class="key-icon" style="background:#fef9c3;">🌻</div>
+        <p>Girasol</p>
+        <span class="price">$9.990</span>
+      </div>
+      <div class="hero-card">
+        <div class="key-icon" style="background:#fce7f3;">🦋</div>
+        <p>Mariposa Libre</p>
+        <span class="price">$14.990</span>
+      </div>
+      <div class="hero-card">
+        <div class="key-icon" style="background:#e0f2fe;">🚀</div>
+        <p>Astronauta</p>
+        <span class="price">$16.990</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CATEGORÍAS ─────────────────────────────── -->
+<section class="categories" id="categorias" aria-labelledby="cat-heading">
+  <div class="categories-inner">
+    <div class="section-header">
+      <h2 id="cat-heading">Categorías</h2>
+      <a href="#productos">Ver todas →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" style="background:#f0fdf4;" tabindex="0" role="button" aria-label="Ver categoría Animales">
+        <div class="cat-icon">🐾</div>
+        <h3>Animales</h3>
+        <p>48 productos</p>
+      </div>
+      <div class="cat-card" style="background:#fefce8;" tabindex="0" role="button" aria-label="Ver categoría Naturaleza">
+        <div class="cat-icon">🌿</div>
+        <h3>Naturaleza</h3>
+        <p>36 productos</p>
+      </div>
+      <div class="cat-card" style="background:#fdf2f8;" tabindex="0" role="button" aria-label="Ver categoría Personalizados">
+        <div class="cat-icon">✨</div>
+        <h3>Personalizados</h3>
+        <p>Diseña el tuyo</p>
+      </div>
+      <div class="cat-card" style="background:#eff6ff;" tabindex="0" role="button" aria-label="Ver categoría Regalos">
+        <div class="cat-icon">🎁</div>
+        <h3>Regalos</h3>
+        <p>Packs especiales</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTOS ──────────────────────────────── -->
+<section class="products" id="productos" aria-labelledby="prod-heading">
+  <div class="products-inner">
+    <div class="section-header">
+      <h2 id="prod-heading">Productos destacados</h2>
+      <a href="#">Ver todo →</a>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar productos">
+      <button class="filter-btn active" aria-pressed="true">Todos</button>
+      <button class="filter-btn" aria-pressed="false">Animales</button>
+      <button class="filter-btn" aria-pressed="false">Naturaleza</button>
+      <button class="filter-btn" aria-pressed="false">Personalizados</button>
+      <button class="filter-btn" aria-pressed="false">Ofertas</button>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- Producto 1 -->
+      <article class="product-card">
+        <div class="product-img" style="background:#dcfce7;">
+          <span aria-hidden="true" style="font-size:5rem;">🐶</span>
+          <span class="badge-new" aria-label="Nuevo">Nuevo</span>
+          <button class="wishlist-btn" aria-label="Agregar a favoritos">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Animales</p>
+          <h3 class="product-name">Perrito Feliz</h3>
+          <div class="stars" aria-label="4.9 de 5 estrellas">
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span>(128)</span>
+          </div>
+          <p class="product-desc">Llavero de resina con diseño de perrito sonriente, colores vibrantes y acabado brillante.</p>
+          <div class="product-footer">
+            <div class="product-price">$12.990</div>
+            <button class="add-btn" aria-label="Agregar Perrito Feliz al carrito">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 2 -->
+      <article class="product-card">
+        <div class="product-img" style="background:#fce7f3;">
+          <span aria-hidden="true" style="font-size:5rem;">🦋</span>
+          <button class="wishlist-btn" aria-label="Agregar a favoritos">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Naturaleza</p>
+          <h3 class="product-name">Mariposa Libre</h3>
+          <div class="stars" aria-label="4.8 de 5 estrellas">
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span>(94)</span>
+          </div>
+          <p class="product-desc">Delicada mariposa multicolor en resina translúcida. Perfecta como regalo.</p>
+          <div class="product-footer">
+            <div class="product-price">$14.990</div>
+            <button class="add-btn" aria-label="Agregar Mariposa Libre al carrito">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 3 -->
+      <article class="product-card">
+        <div class="product-img" style="background:#fef9c3;">
+          <span aria-hidden="true" style="font-size:5rem;">🌻</span>
+          <span class="badge-sale" aria-label="Oferta">-30%</span>
+          <button class="wishlist-btn" aria-label="Agregar a favoritos">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Naturaleza</p>
+          <h3 class="product-name">Girasol Dorado</h3>
+          <div class="stars" aria-label="4.7 de 5 estrellas">
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span>(76)</span>
+          </div>
+          <p class="product-desc">Girasol prensado real dentro de resina transparente. Cada uno es único.</p>
+          <div class="product-footer">
+            <div class="product-price">$6.990 <span class="old">$9.990</span></div>
+            <button class="add-btn" aria-label="Agregar Girasol Dorado al carrito">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 4 -->
+      <article class="product-card">
+        <div class="product-img" style="background:#ede9fe;">
+          <span aria-hidden="true" style="font-size:5rem;">🦄</span>
+          <button class="wishlist-btn" aria-label="Agregar a favoritos">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Personalizados</p>
+          <h3 class="product-name">Unicornio Mágico</h3>
+          <div class="stars" aria-label="5 de 5 estrellas">
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span>(212)</span>
+          </div>
+          <p class="product-desc">El favorito de nuestras clientas. Diseño holográfico con glitter incluido.</p>
+          <div class="product-footer">
+            <div class="product-price">$18.990</div>
+            <button class="add-btn" aria-label="Agregar Unicornio Mágico al carrito">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 5 -->
+      <article class="product-card">
+        <div class="product-img" style="background:#e0f2fe;">
+          <span aria-hidden="true" style="font-size:5rem;">🚀</span>
+          <span class="badge-new" aria-label="Nuevo">Nuevo</span>
+          <button class="wishlist-btn" aria-label="Agregar a favoritos">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Personalizados</p>
+          <h3 class="product-name">Astronauta Explorer</h3>
+          <div class="stars" aria-label="4.9 de 5 estrellas">
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span>(53)</span>
+          </div>
+          <p class="product-desc">Para los amantes del espacio. Resina azul galaxia con detalles metálicos.</p>
+          <div class="product-footer">
+            <div class="product-price">$16.990</div>
+            <button class="add-btn" aria-label="Agregar Astronauta Explorer al carrito">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 6 -->
+      <article class="product-card">
+        <div class="product-img" style="background:#fdf2f8;">
+          <span aria-hidden="true" style="font-size:5rem;">🌸</span>
+          <button class="wishlist-btn" aria-label="Agregar a favoritos">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Naturaleza</p>
+          <h3 class="product-name">Sakura Rosa</h3>
+          <div class="stars" aria-label="4.8 de 5 estrellas">
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span class="star" aria-hidden="true">★</span>
+            <span>(89)</span>
+          </div>
+          <p class="product-desc">Flores de cerezo prensadas en resina rosada. Delicado y elegante.</p>
+          <div class="product-footer">
+            <div class="product-price">$13.990</div>
+            <button class="add-btn" aria-label="Agregar Sakura Rosa al carrito">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROMO BANNER ───────────────────────────── -->
+<section class="promo-banner" aria-label="Promoción especial">
+  <h2>¡Lleva 3, paga <em>2</em>!</h2>
+  <p>Oferta válida solo esta semana. No te la pierdas.</p>
+  <div class="promo-code" role="button" tabindex="0" aria-label="Código de descuento LLEVA3, click para copiar">LLEVA3</div>
+  <a href="#productos" class="btn btn-primary" style="font-size:1rem; padding:14px 32px;">Aprovechar oferta →</a>
+</section>
+
+<!-- ── FEATURES ───────────────────────────────── -->
+<section class="features" id="nosotros" aria-labelledby="feat-heading">
+  <div class="features-inner">
+    <h2 id="feat-heading">¿Por qué elegirnos?</h2>
+    <p>Cada llavero es una pequeña obra de arte, creada con amor y materiales de alta calidad.</p>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">🎨</div>
+        <h3>Hecho a mano</h3>
+        <p>Cada pieza es elaborada artesanalmente con atención al detalle.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">📦</div>
+        <h3>Envío rápido</h3>
+        <p>Despacho en 24h. Llega en 3-5 días hábiles a todo el país.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">✏️</div>
+        <h3>Personalización</h3>
+        <p>Crea tu diseño único con nombre, colores y formas a tu elección.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">💚</div>
+        <h3>Garantía total</h3>
+        <p>¿No quedaste feliz? Te devolvemos el dinero, sin preguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────── -->
+<section class="testimonials" aria-labelledby="testi-heading">
+  <div class="testimonials-inner">
+    <h2 id="testi-heading">Lo que dicen nuestros clientes</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars" aria-label="5 estrellas">
+          <span class="star" aria-hidden="true">★★★★★</span>
+        </div>
+        <p>"¡Los llaveros son hermosos! Compré el de mariposa para mi hija y le encantó. La calidad es increíble para el precio."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">M</div>
+          <div>
+            <strong>María González</strong>
+            <span>Santiago, Chile</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars" aria-label="5 estrellas">
+          <span class="star" aria-hidden="true">★★★★★</span>
+        </div>
+        <p>"Pedí uno personalizado con el nombre de mi mascota y quedó perfecto. El envío fue súper rápido, llegó en 2 días."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">C</div>
+          <div>
+            <strong>Carlos Muñoz</strong>
+            <span>Valparaíso, Chile</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars" aria-label="5 estrellas">
+          <span class="star" aria-hidden="true">★★★★★</span>
+        </div>
+        <p>"Los regalé en el cumpleaños de mi amiga y a todas les encantaron. Definitivamente voy a volver a comprar."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">V</div>
+          <div>
+            <strong>Valentina Rojas</strong>
+            <span>Concepción, Chile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ─────────────────────────────── -->
+<section class="newsletter" aria-labelledby="news-heading" id="contacto">
+  <h2 id="news-heading">¡Sé el primero en enterarte!</h2>
+  <p>Nuevos diseños, ofertas exclusivas y sorteos. Solo para suscriptores.</p>
+  <form class="newsletter-form" novalidate aria-label="Formulario de suscripción">
+    <label for="email-input" class="sr-only">Tu correo electrónico</label>
+    <input id="email-input" type="email" placeholder="tucorreo@email.com" required autocomplete="email" />
+    <button type="submit" class="btn btn-primary" style="white-space:nowrap; padding:14px 24px;">Suscribirme →</button>
+  </form>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer class="footer" aria-label="Pie de página">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" stroke="#4ade80" stroke-width="2.5"/>
+            <circle cx="10" cy="10" r="3" fill="#4ade80"/>
+            <rect x="16" y="14" width="10" height="3" rx="1.5" fill="#fff"/>
+            <rect x="21" y="11" width="3" height="9" rx="1.5" fill="#fff"/>
+          </svg>
+          Llaveros<span style="color:#4ade80;">Co</span>
+        </div>
+        <p>Llaveros artesanales únicos para expresar tu personalidad. Hechos con amor desde Chile 🇨🇱</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#">Todos los productos</a></li>
+          <li><a href="#">Novedades</a></li>
+          <li><a href="#">Ofertas</a></li>
+          <li><a href="#">Personalizados</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Cómo comprar</a></li>
+          <li><a href="#">Envíos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 LlaverosCo. Todos los derechos reservados.</span>
+      <span>Hecho con 💚 en Chile</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FILTER TABS SCRIPT ─────────────────────── -->
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+
+  // Copy promo code
+  const promoCode = document.querySelector('.promo-code');
+  if (promoCode) {
+    promoCode.addEventListener('click', () => {
+      navigator.clipboard?.writeText('LLEVA3');
+      const orig = promoCode.textContent;
+      promoCode.textContent = '¡Copiado!';
+      setTimeout(() => { promoCode.textContent = orig; }, 1500);
+    });
+  }
+
+  // Cart button feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ¡Listo!';
+      btn.style.background = '#14532d';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+      }, 1500);
+    });
+  });
+
+  // Wishlist toggle
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#dc2626' : '';
+    });
+  });
+</script>
+
+<style>.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }</style>
+</body>
+</html>
